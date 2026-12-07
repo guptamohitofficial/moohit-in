@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Mohit Gupta — Fractional CTO & Executive AI / Automation Consultant",
+    default: "Mohit Gupta | Fractional CTO & Executive AI / Automation Consultant",
     template: "%s | Mohit Gupta · moohit.in",
   },
   description:

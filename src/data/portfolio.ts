@@ -93,7 +93,7 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
     title: "Agentic Architecture",
     subtitle: "Bounded autonomy with human oversight",
     description:
-      "Designing specialized AI agents that plan actions, query live databases, and retain operational context—while enforcing strict permission boundaries, error recovery, and auditability.",
+      "Designing specialized AI agents that plan actions, query live databases, and retain operational context while enforcing strict permission boundaries, error recovery, and auditability.",
     example: "Multi-step agents for automated reporting, triage, and customer operations.",
   },
   {
@@ -109,7 +109,7 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
     title: "Measurable Execution",
     subtitle: "Speed, reliability, and clear ROI",
     description:
-      "Shipping production-grade systems backed by CI/CD, TDD/BDD, and observability—turning multi-month roadmaps into weeks and saving teams 5+ to 40+ hours weekly.",
+      "Shipping production systems backed by CI/CD, TDD/BDD, and observability, turning multi-month roadmaps into weeks and saving teams 5 to 40+ hours weekly.",
     example: "Refactoring legacy platforms so engineering teams ship in weeks, not months.",
   },
 ];
@@ -159,7 +159,7 @@ export const ADVISORY_PILLARS: AdvisoryPillar[] = [
     title: "Multi-Tenant SaaS & Cloud Infrastructure",
     tagline: "0-to-1 product builds engineered to scale to 1,000+ tenants.",
     description:
-      "End-to-end product architecture and delivery for web, PWA, and desktop platforms—backed by automated CI/CD, containerization, and cloud infrastructure across AWS, Azure, and GCP.",
+      "End-to-end product architecture and delivery for web, PWA, and desktop platforms, backed by automated CI/CD, containerization, and cloud infrastructure across AWS, Azure, and GCP.",
     deliverables: [
       "Full-stack Next.js, React, Django & Node.js/NestJS builds",
       "Docker & Kubernetes orchestration with CI/CD",
@@ -192,29 +192,6 @@ export const ENGAGEMENTS: Engagement[] = [
       "Established engineering rigor with full technical documentation and application performance monitoring.",
     ],
     stack: ["Next.js", "Django", "Node.js", "AI Agents", "PostgreSQL", "Docker", "Kubernetes", "AWS/Azure"],
-  },
-  {
-    id: "slooze",
-    slug: "slooze-supply-chain",
-    title: "Slooze — Supply Chain Platform",
-    role: "Engineering Manager (Platform)",
-    period: "2025",
-    category: "Enterprise & SaaS",
-    headlineMetric: "Months-Long Roadmap -> Weeks",
-    summary:
-      "Led platform architecture, engineering hiring, and a major legacy refactor for a scalable supply chain management and CRM/CMS platform.",
-    challenge:
-      "A monolithic legacy codebase and high database latency were slowing feature velocity to a crawl while blocking future scalability.",
-    architecture: [
-      "Refactored core legacy modules and optimized database queries to eliminate systemic latency.",
-      "Architected clean service boundaries for future microservice detachment without halting product delivery.",
-      "Built and mentored the engineering team while instituting technical strategy and release standards.",
-    ],
-    outcomes: [
-      "Delivered in weeks what previously took months of engineering effort.",
-      "Significantly reduced system latency and established a scalable platform foundation.",
-    ],
-    stack: ["System Architecture", "Database Optimization", "Microservices", "CRM/CMS", "Team Leadership"],
   },
   {
     id: "learn-place",
@@ -290,7 +267,7 @@ export const ENGAGEMENTS: Engagement[] = [
   {
     id: "align-av",
     slug: "align-av",
-    title: "Align AV — Global Asset Platform",
+    title: "Align AV: Global Asset Platform",
     role: "Lead Software Engineer",
     period: "Apr 2023 – Feb 2024",
     category: "Enterprise & SaaS",
@@ -313,7 +290,7 @@ export const ENGAGEMENTS: Engagement[] = [
   {
     id: "haki-care",
     slug: "haki-care-eldercare",
-    title: "Haki Care — Eldercare & Health Analytics",
+    title: "Haki Care: Eldercare & Health Analytics",
     role: "Co-Founder & CTO",
     period: "Dec 2020 – Aug 2021",
     category: "Ventures",
@@ -335,7 +312,7 @@ export const ENGAGEMENTS: Engagement[] = [
   {
     id: "my-inbox",
     slug: "my-inbox-ai",
-    title: "My Inbox — AI Daily Email Digest",
+    title: "My Inbox: AI Daily Email Digest",
     role: "Creator & Architect",
     period: "2024",
     category: "AI & Automation",

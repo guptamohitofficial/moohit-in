@@ -16,7 +16,7 @@ export default function ContactPage() {
   const [scope, setScope] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const formattedBrief = `Executive Consultation Brief — moohit.in
+  const formattedBrief = `Executive Consultation Brief | moohit.in
 ----------------------------------------
 From: ${name || "[Your Name]"} (${company || "[Company]"})
 Reply Email: ${email || "[Your Email]"}
@@ -28,7 +28,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
 `;
 
   const mailtoHref = `mailto:${SITE_META.email}?subject=${encodeURIComponent(
-    `[Advisory Inquiry] ${selectedModel} — ${company || name || "New Brief"}`
+    `[Advisory Inquiry] ${selectedModel}: ${company || name || "New Brief"}`
   )}&body=${encodeURIComponent(formattedBrief)}`;
 
   const handleCopy = async () => {
@@ -119,7 +119,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Rivera"
+                  placeholder="Your full name"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E4E4E7] bg-[#F8F8F6] focus:bg-white focus:border-[#111111] outline-none transition-colors"
                 />
               </div>
@@ -131,7 +131,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Acme Ventures"
+                  placeholder="Company or organization"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E4E4E7] bg-[#F8F8F6] focus:bg-white focus:border-[#111111] outline-none transition-colors"
                 />
               </div>
@@ -146,7 +146,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@company.com"
+                  placeholder="you@company.com"
                   className="w-full px-3.5 py-2.5 text-sm border border-[#E4E4E7] bg-[#F8F8F6] focus:bg-white focus:border-[#111111] outline-none transition-colors"
                 />
               </div>
@@ -276,7 +276,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
                 Operating Cadence
               </p>
               <p className="text-sm text-[#D4D4D8] leading-relaxed">
-                Serving clients across the United States, UK, Europe, and India. Expect a direct, substantive response within 24 hours—no sales middlemen.
+                Working with teams across the United States, UK, Europe, and India. Direct response within 24 hours.
               </p>
             </div>
           </Reveal>

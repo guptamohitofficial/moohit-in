@@ -23,7 +23,7 @@ export function Footer() {
             <div className="relative w-28 h-32 sm:w-32 sm:h-36 shrink-0 overflow-hidden border border-[#27272A] bg-[#18181B] group">
               <Image
                 src="/images/mohit-gupta.jpg"
-                alt="Mohit Gupta — Fractional CTO & Technology Consultant"
+                alt="Mohit Gupta, Fractional CTO & Technology Consultant"
                 fill
                 className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500 ease-out group-hover:scale-105"
                 sizes="128px"

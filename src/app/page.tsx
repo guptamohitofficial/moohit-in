@@ -20,7 +20,7 @@ import { EASE_EXECUTIVE } from "@/lib/motion";
 
 const FEATURED_SLUGS = [
   "worksnet-tech-innovation",
-  "slooze-supply-chain",
+  "learn-place-edtech",
   "high-scale-iot-etl",
 ];
 
@@ -37,7 +37,7 @@ export default function HomePage() {
           transition={{ duration: 0.5, ease: EASE_EXECUTIVE }}
           className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#E4E4E7] bg-white text-xs font-mono uppercase tracking-widest text-[#52525B] mb-8"
         >
-          <span className="w-2 h-2 bg-[#1E3A8A] animate-pulse" />
+          <span className="w-1.5 h-1.5 bg-[#1E3A8A]" />
           <span>Fractional CTO · AI &amp; Automation Practice</span>
         </motion.div>
 
@@ -56,7 +56,7 @@ export default function HomePage() {
           transition={{ duration: 0.6, delay: 0.16, ease: EASE_EXECUTIVE }}
           className="mt-7 text-lg md:text-xl text-[#52525B] max-w-2xl leading-relaxed"
         >
-          I&apos;m <span className="text-[#111111] font-medium">Mohit Gupta</span>—2x founder, Fractional CTO, and Founder &amp; CEO of WorksNet Tech Innovation. I partner with leadership teams to turn fragmented operations and legacy bottlenecks into measurable, production-grade software.
+          I&apos;m <span className="text-[#111111] font-medium">Mohit Gupta</span>, 2x founder, Fractional CTO, and Founder &amp; CEO of WorksNet Tech Innovation. I work with leadership teams to replace fragmented operations and legacy bottlenecks with reliable, production software.
         </motion.p>
 
         <motion.div
@@ -112,10 +112,10 @@ export default function HomePage() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A]">
-              01 · Agentic AI &amp; Automation
+              Agentic AI &amp; Automation
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#111111]">
-              Make AI work around the business—not the other way around.
+              Built around your business workflows.
             </h2>
           </div>
           <Link
@@ -141,10 +141,10 @@ export default function HomePage() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A]">
-              02 · Advisory Practice
+              Advisory Practice
             </p>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#111111]">
-              Executive technical ownership from 0-to-1 to enterprise scale.
+              Senior technical ownership from initial build to scale.
             </h2>
           </div>
           <Link
@@ -163,7 +163,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     <span className="text-xs font-mono text-[#1E3A8A]">
-                      PILLAR {pillar.code}
+                      {pillar.code}
                     </span>
                     <span className="w-1.5 h-1.5 bg-[#E4E4E7]" />
                   </div>
@@ -198,7 +198,7 @@ export default function HomePage() {
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A]">
-                03 · Selected Engagements
+                Selected Engagements
               </p>
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#111111]">
                 Proven outcomes across AI, SaaS, and high-throughput systems.
@@ -208,7 +208,7 @@ export default function HomePage() {
               href="/work"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111111] hover:text-[#1E3A8A] transition-colors shrink-0"
             >
-              <span>All 8 Case Studies</span>
+              <span>All {ENGAGEMENTS.length} Case Studies</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Reveal>
@@ -261,7 +261,7 @@ export default function HomePage() {
                 Need senior technical ownership without a 6-month hiring cycle?
               </h2>
               <p className="text-sm text-[#52525B] leading-relaxed">
-                Whether you are automating core business workflows with AI agents, rescuing a slow legacy platform, or launching a multi-tenant SaaS from 0-to-1—let&apos;s align on scope and outcomes.
+                Available for AI workflow automation, legacy platform stabilization, and multi-tenant SaaS architecture. Let&apos;s align on scope and timelines.
               </p>
             </div>
             <Link

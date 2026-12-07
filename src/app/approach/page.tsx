@@ -21,17 +21,17 @@ const OPERATING_PRINCIPLES = [
   {
     index: "02",
     title: "Connect Intelligence to Real Workflows",
-    body: "Enterprise AI is not measured by how sophisticated a model looks—it is measured by what the organization accomplishes with it. Agents only deliver ROI when wired into real databases, permissions, and human oversight.",
+    body: "Enterprise AI is measured by what the organization accomplishes with it, not how sophisticated the model looks. Agents deliver ROI when wired into real databases, permissions, and human oversight.",
   },
   {
     index: "03",
     title: "Speed Without Fragility",
-    body: "Delivering in weeks what previously took months requires disciplined Low-Level Design, modular microservice boundaries, automated testing (TDD/BDD/ATDD), and zero-friction CI/CD pipelines.",
+    body: "Shipping complex platforms in weeks rather than months requires disciplined Low-Level Design, modular microservice boundaries, automated testing (TDD/BDD/ATDD), and reliable CI/CD pipelines.",
   },
   {
     index: "04",
     title: "High-Ownership Partnership",
-    body: "As a 2x founder and consultant, I operate with owner-level accountability—owning outcomes, mentoring teams of 4–15+ engineers, and communicating transparently without corporate fluff.",
+    body: "As a 2x founder and consultant, I operate with owner-level accountability: owning technical outcomes, mentoring teams of 4 to 15+ engineers, and communicating directly.",
   },
 ];
 
@@ -44,7 +44,7 @@ const AI_PERSPECTIVES = [
   {
     topic: "60-Day Operational Context",
     insight:
-      "Moving beyond stateless chatbots means giving AI systems persistent memory across customer history, CRM records, and internal tools—turning reactive support into proactive execution.",
+      "Moving beyond stateless chatbots means giving AI systems persistent memory across customer history, CRM records, and internal tools so reactive support becomes proactive execution.",
   },
   {
     topic: "Measuring Real ROI",

@@ -174,10 +174,10 @@ export default function WorkPage() {
                           <p className="text-xs font-mono uppercase tracking-widest text-[#71717A]">
                             Architecture &amp; Execution
                           </p>
-                          <ul className="space-y-2 text-sm text-[#111111]">
+                          <ul className="space-y-2.5 text-sm text-[#111111]">
                             {item.architecture.map((point) => (
-                              <li key={point} className="leading-relaxed">
-                                — {point}
+                              <li key={point} className="leading-relaxed pl-3 border-l border-[#E4E4E7]">
+                                {point}
                               </li>
                             ))}
                           </ul>
@@ -190,8 +190,8 @@ export default function WorkPage() {
                             </p>
                             <ul className="space-y-2 text-sm font-medium text-[#111111]">
                               {item.outcomes.map((out) => (
-                                <li key={out} className="leading-relaxed">
-                                  ✓ {out}
+                                <li key={out} className="leading-relaxed pl-3 border-l-2 border-[#1E3A8A]">
+                                  {out}
                                 </li>
                               ))}
                             </ul>

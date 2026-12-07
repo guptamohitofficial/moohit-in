@@ -55,7 +55,7 @@ export default function ServicesPage() {
               <div className="border border-[#E4E4E7] bg-white p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 hover:border-[#111111] transition-colors duration-300">
                 <div className="lg:col-span-5 space-y-3">
                   <span className="text-xs font-mono text-[#1E3A8A]">
-                    PRACTICE {pillar.code}
+                    {pillar.code}
                   </span>
                   <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">
                     {pillar.title}
@@ -98,7 +98,7 @@ export default function ServicesPage() {
               Structured Engagement Models
             </h2>
             <p className="text-sm text-[#52525B]">
-              Clear scope, transparent Git-linked execution, and zero agency bloat.
+              Clear scope, transparent Git-linked execution, and direct senior ownership.
             </p>
           </Reveal>
 
