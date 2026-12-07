@@ -15,6 +15,8 @@ export default function ContactPage() {
   const [timeline, setTimeline] = useState("Immediate (2–4 weeks)");
   const [scope, setScope] = useState("");
   const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const formattedBrief = `Executive Consultation Brief | moohit.in
 ----------------------------------------
@@ -27,9 +29,42 @@ Objective & Scope:
 ${scope || "[Describe your technical bottleneck, AI workflow goal, or product scope]"}
 `;
 
-  const mailtoHref = `mailto:${SITE_META.email}?subject=${encodeURIComponent(
-    `[Advisory Inquiry] ${selectedModel}: ${company || name || "New Brief"}`
-  )}&body=${encodeURIComponent(formattedBrief)}`;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          company,
+          email,
+          model: selectedModel,
+          timeline,
+          scope,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatus({ type: "error", message: data.error || "Unable to send inquiry." });
+      } else {
+        setStatus({
+          type: "success",
+          message: "Brief sent directly to Mohit Gupta. Expect a response within 24 hours.",
+        });
+        setName("");
+        setCompany("");
+        setEmail("");
+        setScope("");
+      }
+    } catch {
+      setStatus({ type: "error", message: "Network error. Please use Copy Brief or email directly." });
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(formattedBrief);
@@ -74,7 +109,8 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
       <section className="max-w-6xl mx-auto px-6 py-16 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left: Interactive Brief Builder */}
-          <Reveal className="lg:col-span-7 border border-[#E4E4E7] bg-white p-8 md:p-10 space-y-6">
+          <Reveal className="lg:col-span-7 border border-[#E4E4E7] bg-white p-8 md:p-10">
+            <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-1 border-b border-[#E4E4E7] pb-4">
               <p className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A]">
                 Engagement Brief Builder
@@ -179,18 +215,31 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
               />
             </div>
 
+            {status && (
+              <div
+                className={`p-3.5 text-xs border ${
+                  status.type === "success"
+                    ? "border-[#1E3A8A] bg-[#F8F8F6] text-[#111111]"
+                    : "border-red-600 bg-red-50 text-red-700"
+                }`}
+              >
+                {status.message}
+              </div>
+            )}
+
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href={mailtoHref}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#111111] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] transition-colors"
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#111111] text-white text-xs font-mono uppercase tracking-wider hover:bg-[#1E3A8A] disabled:opacity-50 transition-colors cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Send via Email</span>
-              </a>
+                <span>{submitting ? "Sending..." : "Send Brief"}</span>
+              </button>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#E4E4E7] bg-white text-[#111111] text-xs font-mono uppercase tracking-wider hover:border-[#111111] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[#E4E4E7] bg-white text-[#111111] text-xs font-mono uppercase tracking-wider hover:border-[#111111] transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -205,6 +254,7 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
                 )}
               </button>
             </div>
+            </form>
           </Reveal>
 
           {/* Right: Direct Executive Channels */}
