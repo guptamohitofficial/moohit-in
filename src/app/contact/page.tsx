@@ -34,16 +34,28 @@ ${scope || "[Describe your technical bottleneck, AI workflow goal, or product sc
     setStatus(null);
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
+      const istDate = new Date().toLocaleDateString("en-CA", {
+        timeZone: "Asia/Kolkata",
+      });
+      const token = btoa(`mohit@worksnet.in${istDate}`);
+
+      const res = await fetch("https://form-submissions.moohit.in/api/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-auth-token": token,
+        },
         body: JSON.stringify({
-          name,
-          company,
-          email,
-          model: selectedModel,
-          timeline,
-          scope,
+          website: "moohit.in",
+          form: "consultation-brief",
+          values: {
+            name,
+            company,
+            email,
+            engagementModel: selectedModel,
+            timeline,
+            scope,
+          },
         }),
       });
       const data = await res.json();

@@ -80,7 +80,7 @@ export default function ApproachPage() {
           transition={{ duration: 0.55, delay: 0.14, ease: EASE_EXECUTIVE }}
           className="mt-6 text-lg text-[#52525B] max-w-2xl leading-relaxed"
         >
-          Direct, outcome-driven, and systems-minded. Built on 4+ years of founding startups, leading engineering teams, and shipping production platforms across industries.
+          Direct, outcome-driven, and systems-minded. Built on 7+ years of founding startups, leading engineering teams, and shipping production platforms across industries.
         </motion.p>
       </section>
 

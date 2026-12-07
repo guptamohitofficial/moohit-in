@@ -45,7 +45,7 @@ export const SITE_META = {
   title: "Fractional CTO & Executive AI / Automation Consultant",
   company: "WorksNet Tech Innovation",
   email: "moohitgupta1@gmail.com",
-  businessEmail: "contact@worksnet.in",
+  businessEmail: "mohit@worksnet.in",
   phone: "+91-83570-51635",
   linkedin: "https://www.linkedin.com/in/moohit-gupta/",
   github: "https://github.com/guptamohitofficial",
