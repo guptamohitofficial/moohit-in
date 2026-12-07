@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 
 interface ContactPayload {
   name?: string;
@@ -9,6 +8,9 @@ interface ContactPayload {
   timeline?: string;
   scope?: string;
 }
+
+const RELAY_URL =
+  process.env.FORM_RELAY_URL || "http://129.225.119.234/api/submit";
 
 export async function POST(request: Request) {
   try {
@@ -27,48 +29,45 @@ export async function POST(request: Request) {
       );
     }
 
-    const host = process.env.SMTP_HOST || "smtp.gmail.com";
-    const port = Number(process.env.SMTP_PORT || 587);
-    const secure = process.env.SMTP_SECURE === "true";
-    const user = process.env.SMTP_USER;
-    const pass = process.env.SMTP_PASS;
-    const from = process.env.SMTP_FROM || user;
-    const to = process.env.CONTACT_TO_EMAIL || "moohitgupta1@gmail.com";
+    const istDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
 
-    if (!user || !pass) {
+    const token = Buffer.from(`mohit@worksnet.in${istDate}`, "utf8").toString(
+      "base64"
+    );
+
+    const relayRes = await fetch(RELAY_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-auth-token": token,
+      },
+      body: JSON.stringify({
+        website: "moohit.in",
+        form: "consultation-brief",
+        values: {
+          name,
+          company,
+          email,
+          engagementModel: model,
+          timeline,
+          scope,
+        },
+      }),
+    });
+
+    if (!relayRes.ok) {
+      const errBody = await relayRes.text();
+      console.error("Form relay error:", relayRes.status, errBody);
       return NextResponse.json(
-        { error: "SMTP credentials are not configured on the server." },
-        { status: 500 }
+        { error: "Failed to submit inquiry. Please email moohitgupta1@gmail.com directly." },
+        { status: 502 }
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure,
-      auth: { user, pass },
-    });
-
-    const subject = `[moohit.in] ${model}: ${company || name}`;
-    const text = [
-      "Executive Consultation Brief",
-      "----------------------------------------",
-      `From: ${name}${company ? ` (${company})` : ""}`,
-      `Email: ${email}`,
-      `Engagement Model: ${model}`,
-      `Target Timeline: ${timeline}`,
-      "",
-      "Objective & Scope:",
-      scope,
-    ].join("\n");
-
-    await transporter.sendMail({
-      from,
-      to,
-      replyTo: email,
-      subject,
-      text,
-    });
 
     return NextResponse.json({ ok: true });
   } catch (err) {
