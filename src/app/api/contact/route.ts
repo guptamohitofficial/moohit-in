@@ -10,7 +10,7 @@ interface ContactPayload {
 }
 
 const RELAY_URL =
-  process.env.FORM_RELAY_URL || "http://129.225.119.234/api/submit";
+  process.env.FORM_RELAY_URL || "https://form-submissions.moohit.in/api/submit";
 
 export async function POST(request: Request) {
   try {
